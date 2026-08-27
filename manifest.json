@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "ランサーズ需要データ収集",
+  "version": "1.0.0",
+  "description": "ランサーズの案件詳細ページから、需要分析用データをワンクリックで保存・CSV出力します。",
+  "permissions": [
+    "storage",
+    "unlimitedStorage"
+  ],
+  "action": {
+    "default_title": "収集済み案件",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.lancers.jp/work/detail/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
